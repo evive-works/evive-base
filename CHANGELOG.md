@@ -3,7 +3,7 @@
 All notable changes. Semantic versioning: a slug change in the token contract is a major release.
 
 ## Unreleased
-- Performance: no forced reflow at page load from `assets/js/sticky-header.js` and `assets/js/carousel.js` (Lighthouse "Forced reflow"). The sticky-header offset, the Slides dots and the Carousel buttons now get their first measurement from the ResizeObserver, whose first callback runs right after layout, instead of measuring synchronously while the page is still being built; the synchronous measurement only runs in browsers without ResizeObserver. Behaviour is unchanged (evive #742).
+- Performance: no forced reflow at page load from `assets/js/sticky-header.js` and `assets/js/carousel.js` (Lighthouse "Forced reflow"). The sticky-header offset, the Slides dots and the Carousel buttons now get their first measurement from the ResizeObserver, whose callbacks run right after layout, instead of measuring synchronously while the page is still being built; what they change on the page waits for the next frame, so one row's change does not force a layout in the next row's (or the header's) callback; the text direction (RTL) is read when it is needed instead of at start-up. The synchronous measurement only runs in browsers without ResizeObserver. Behaviour is unchanged (evive #742).
 
 ## 0.12.0 — 2026-11-25
 - Blog posts: the Comments block in `single.html` renders only when comments are open on that post, so a site with comments closed shows no comments area at all (no "Comments are closed", no old comments). Filter `evive_show_comments` ( `$show, $post_id` ) to change that per site (evive #580).

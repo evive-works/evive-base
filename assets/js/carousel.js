@@ -10,32 +10,40 @@
 		}
 		const prev = nav.querySelector( '.evive-carousel-prev' );
 		const next = nav.querySelector( '.evive-carousel-next' );
-		const rtl = 'rtl' === getComputedStyle( track ).direction;
+		// evive #742: the direction is read on a click, not at start-up (no forced style recalculation at load).
+		const rtl = () => 'rtl' === getComputedStyle( track ).direction;
 		// One step = the distance between two cards (card width + gap).
 		const step = () => {
 			const items = track.children;
 			return items.length > 1 ? Math.abs( items[ 1 ].offsetLeft - items[ 0 ].offsetLeft ) : track.clientWidth;
 		};
-		const update = () => {
+		// evive #742: measure first, change the page after (measure() returns the changes), so the resize observer can
+		// measure right after layout and leave the changes to the next frame.
+		const measure = () => {
 			const max = track.scrollWidth - track.clientWidth;
 			const pos = Math.abs( track.scrollLeft );
-			nav.hidden = max <= 1;
-			// aria-disabled instead of disabled, so a button keeps keyboard focus at the end of the row.
-			prev.setAttribute( 'aria-disabled', pos <= 1 ? 'true' : 'false' );
-			next.setAttribute( 'aria-disabled', pos >= max - 1 ? 'true' : 'false' );
+			return () => {
+				nav.hidden = max <= 1;
+				// aria-disabled instead of disabled, so a button keeps keyboard focus at the end of the row.
+				prev.setAttribute( 'aria-disabled', pos <= 1 ? 'true' : 'false' );
+				next.setAttribute( 'aria-disabled', pos >= max - 1 ? 'true' : 'false' );
+			};
 		};
+		const update = () => measure()();
 		const go = ( button, dir ) => {
 			if ( 'true' === button.getAttribute( 'aria-disabled' ) ) {
 				return;
 			}
-			track.scrollBy( { left: dir * step() * ( rtl ? -1 : 1 ), behavior: reduce.matches ? 'auto' : 'smooth' } );
+			track.scrollBy( { left: dir * step() * ( rtl() ? -1 : 1 ), behavior: reduce.matches ? 'auto' : 'smooth' } );
 		};
 		prev.addEventListener( 'click', () => go( prev, -1 ) );
 		next.addEventListener( 'click', () => go( next, 1 ) );
 		track.addEventListener( 'scroll', update, { passive: true } );
 		if ( 'ResizeObserver' in window ) {
-			// evive #742: the first callback runs right after layout: no measuring while the page is still being built.
-			new ResizeObserver( update ).observe( track );
+			// evive #742: the observer's callbacks run right after layout, so measuring there forces no layout, and nothing
+			// is measured while the page is still being built. The changes wait for the next frame: changed right away,
+			// they would force a layout on the next row's (or the sticky header's) callback.
+			new ResizeObserver( () => requestAnimationFrame( measure() ) ).observe( track );
 		} else {
 			update();
 		}
@@ -59,7 +67,8 @@
 		const slides = Array.from( track.children );
 		const dots = Array.from( nav.querySelectorAll( '.evive-slides-dot' ) );
 		const pause = nav.querySelector( '.evive-slides-pause' );
-		const rtl = 'rtl' === getComputedStyle( track ).direction;
+		// evive #742: the direction is read when it is needed, not at start-up (no forced style recalculation at load).
+		const rtl = () => 'rtl' === getComputedStyle( track ).direction;
 		const label = track.dataset.eviveSlideLabel || '%1$s / %2$s';
 		slides.forEach( ( slide, i ) => {
 			slide.setAttribute( 'role', 'group' );
@@ -69,13 +78,13 @@
 		track.classList.add( 'evive-slides-on' );
 		nav.hidden = slides.length < 2;
 		const current = () => Math.max( 0, Math.min( slides.length - 1, Math.round( Math.abs( track.scrollLeft ) / ( track.clientWidth || 1 ) ) ) );
-		const update = () => {
-			const at = current();
+		const mark = ( at ) => {
 			dots.forEach( ( dot, i ) => ( i === at ? dot.setAttribute( 'aria-current', 'true' ) : dot.removeAttribute( 'aria-current' ) ) );
 		};
+		const update = () => mark( current() );
 		const go = ( i ) => {
 			const to = ( i + slides.length ) % slides.length;
-			track.scrollTo( { left: to * track.clientWidth * ( rtl ? -1 : 1 ), behavior: reduce.matches ? 'auto' : 'smooth' } );
+			track.scrollTo( { left: to * track.clientWidth * ( rtl() ? -1 : 1 ), behavior: reduce.matches ? 'auto' : 'smooth' } );
 		};
 		// Autoplay: "stopped" is for good (pause button, manual navigation, reduced motion); "held" only while
 		// the pointer or the focus is on the slides or their controls.
@@ -114,7 +123,8 @@
 			if ( e.target !== track ) {
 				return; // keys inside a slide (a link, a form) keep their own meaning
 			}
-			const keys = { ArrowLeft: rtl ? 1 : -1, ArrowRight: rtl ? -1 : 1 };
+			const dir = rtl() ? -1 : 1;
+			const keys = { ArrowLeft: -dir, ArrowRight: dir };
 			if ( e.key in keys ) {
 				manual( current() + keys[ e.key ] );
 			} else if ( 'Home' === e.key ) {
@@ -132,17 +142,19 @@
 		}
 		if ( 'ResizeObserver' in window ) {
 			// After a resize the row would sit between two slides: snap back to the current one.
-			// evive #742: the width comes from the observer (its first callback runs right after layout), so nothing is
-			// measured while the page is still being built (no forced reflow); that first callback also sets the dots.
+			// evive #742: the width comes from the observer, whose callbacks run right after layout, so measuring there
+			// forces no layout and nothing is measured while the page is still being built; the first callback also sets
+			// the dots. The dots wait for the next frame: changed right away, they would force a layout on the next
+			// row's (or the sticky header's) callback.
 			let last = null;
 			new ResizeObserver( ( entries ) => {
 				const width = entries[ 0 ].contentRect.width;
+				const at = Math.max( 0, Math.min( slides.length - 1, Math.round( Math.abs( track.scrollLeft ) / ( ( null === last ? width : last ) || 1 ) ) ) );
 				if ( null !== last && width !== last ) {
-					const at = Math.round( Math.abs( track.scrollLeft ) / ( last || 1 ) );
-					track.scrollTo( { left: at * width * ( rtl ? -1 : 1 ), behavior: 'auto' } );
+					track.scrollTo( { left: at * width * ( rtl() ? -1 : 1 ), behavior: 'auto' } );
 				}
 				last = width;
-				update();
+				requestAnimationFrame( () => mark( at ) );
 			} ).observe( track );
 		}
 		if ( pause ) {

@@ -19,10 +19,14 @@
 	}
 	if ( 'ResizeObserver' in window ) {
 		// evive #742: the observer's first callback arrives right after layout with the header's size, so nothing
-		// is measured while the page is still being built (no forced reflow).
+		// is measured while the page is still being built (no forced reflow). The variable is set in the next frame:
+		// set right away, it would force a style recalculation on the next observer's callback (a carousel).
 		new ResizeObserver( function ( entries ) {
 			var box = entries[ 0 ].borderBoxSize && entries[ 0 ].borderBoxSize[ 0 ];
-			set( box ? box.blockSize : entries[ 0 ].contentRect.height );
+			var height = box ? box.blockSize : entries[ 0 ].contentRect.height;
+			requestAnimationFrame( function () {
+				set( height );
+			} );
 		} ).observe( header );
 	} else {
 		update();
