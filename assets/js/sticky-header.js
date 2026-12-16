@@ -11,13 +11,21 @@
 		return;
 	}
 	var header = sticky.parentElement, root = document.documentElement;
-	function update() {
-		root.style.setProperty( '--evive-sticky-header-offset', Math.ceil( header.getBoundingClientRect().height ) + 'px' );
+	function set( height ) {
+		root.style.setProperty( '--evive-sticky-header-offset', Math.ceil( height ) + 'px' );
 	}
-	update();
+	function update() {
+		set( header.getBoundingClientRect().height );
+	}
 	if ( 'ResizeObserver' in window ) {
-		new ResizeObserver( update ).observe( header );
+		// evive #742: the observer's first callback arrives right after layout with the header's size, so nothing
+		// is measured while the page is still being built (no forced reflow).
+		new ResizeObserver( function ( entries ) {
+			var box = entries[ 0 ].borderBoxSize && entries[ 0 ].borderBoxSize[ 0 ];
+			set( box ? box.blockSize : entries[ 0 ].contentRect.height );
+		} ).observe( header );
 	} else {
+		update();
 		window.addEventListener( 'resize', update );
 	}
 }() );

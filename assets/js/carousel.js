@@ -34,9 +34,11 @@
 		next.addEventListener( 'click', () => go( next, 1 ) );
 		track.addEventListener( 'scroll', update, { passive: true } );
 		if ( 'ResizeObserver' in window ) {
+			// evive #742: the first callback runs right after layout: no measuring while the page is still being built.
 			new ResizeObserver( update ).observe( track );
+		} else {
+			update();
 		}
-		update();
 	};
 	document.querySelectorAll( '.wp-block-columns.is-style-carousel' ).forEach( init );
 } )();
@@ -130,13 +132,16 @@
 		}
 		if ( 'ResizeObserver' in window ) {
 			// After a resize the row would sit between two slides: snap back to the current one.
-			let last = track.clientWidth;
-			new ResizeObserver( () => {
-				if ( track.clientWidth !== last ) {
+			// evive #742: the width comes from the observer (its first callback runs right after layout), so nothing is
+			// measured while the page is still being built (no forced reflow); that first callback also sets the dots.
+			let last = null;
+			new ResizeObserver( ( entries ) => {
+				const width = entries[ 0 ].contentRect.width;
+				if ( null !== last && width !== last ) {
 					const at = Math.round( Math.abs( track.scrollLeft ) / ( last || 1 ) );
-					last = track.clientWidth;
-					track.scrollTo( { left: at * last * ( rtl ? -1 : 1 ), behavior: 'auto' } );
+					track.scrollTo( { left: at * width * ( rtl ? -1 : 1 ), behavior: 'auto' } );
 				}
+				last = width;
 				update();
 			} ).observe( track );
 		}
@@ -162,7 +167,9 @@
 			} );
 			setStopped( stopped );
 		}
-		update();
+		if ( ! ( 'ResizeObserver' in window ) ) {
+			update();
+		}
 	};
 	document.querySelectorAll( '.wp-block-group.is-style-slides, .wp-block-group.is-style-slides-autoplay' ).forEach( init );
 } )();

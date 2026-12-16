@@ -2,6 +2,9 @@
 
 All notable changes. Semantic versioning: a slug change in the token contract is a major release.
 
+## Unreleased
+- Performance: no forced reflow at page load from `assets/js/sticky-header.js` and `assets/js/carousel.js` (Lighthouse "Forced reflow"). The sticky-header offset, the Slides dots and the Carousel buttons now get their first measurement from the ResizeObserver, whose first callback runs right after layout, instead of measuring synchronously while the page is still being built; the synchronous measurement only runs in browsers without ResizeObserver. Behaviour is unchanged (evive #742).
+
 ## 0.12.0 — 2026-11-25
 - Blog posts: the Comments block in `single.html` renders only when comments are open on that post, so a site with comments closed shows no comments area at all (no "Comments are closed", no old comments). Filter `evive_show_comments` ( `$show, $post_id` ) to change that per site (evive #580).
 - New template part **Post call to action** (`parts/post-cta.html`, pattern `evive/post-cta`, not in the inserter) after the content of every post in `single.html`: a card on the primary colour with a heading, one line and two buttons, "Contact us" to the page with slug `contact` (or `/contact/`) and "More articles" to the posts page. Edited in one place (Site Editor → Patterns → Template parts) and shown on every post. This adds the card to existing posts on sites that update and use the theme's Single template (evive #580).
