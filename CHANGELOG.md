@@ -2,7 +2,7 @@
 
 All notable changes. Semantic versioning: a slug change in the token contract is a major release.
 
-## Unreleased
+## 0.12.1 — 2026-12-18
 - Performance: no forced reflow at page load from `assets/js/sticky-header.js` and `assets/js/carousel.js` (Lighthouse "Forced reflow"). The sticky-header offset, the Slides dots and the Carousel buttons now get their first measurement from the ResizeObserver, whose callbacks run right after layout, instead of measuring synchronously while the page is still being built; what they change on the page waits for the next frame, so one row's change does not force a layout in the next row's (or the header's) callback; the text direction (RTL) is read when it is needed instead of at start-up. The synchronous measurement only runs in browsers without ResizeObserver. Behaviour is unchanged (evive #742).
 
 ## 0.12.0 — 2026-11-25
