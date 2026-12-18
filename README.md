@@ -29,8 +29,19 @@ wp-content/themes/<customer>/
 | `assets/css/base.css` | Focus rings, reduced motion, form inputs — tokens only |
 | `*.min.css` | Minified copies of `base.css` and the block stylesheets; these are what sites load. Edit the `.css` file, then run `node bin/build-css.mjs` and commit both (`--check` tells whether they are up to date) |
 | `docs/patterns.md`, `tools/pattern-shots/` | Pattern library with screenshots; `tools/pattern-shots/README.md` makes new screenshots with one command (not in the release zip) |
+| `inc/privacy-hardening.php` | Hides usernames from visitors and turns off XML-RPC, see below |
 
 `front-page.html` renders a static front page's content without a title (the H1 comes from the page's hero). When the front page shows the latest posts, the theme falls back to `index.html`.
+
+## Usernames and XML-RPC
+For visitors who aren't logged in, the theme hides WordPress usernames: author archives and `?author=N` are a 404, `/wp-json/wp/v2/users` is a 404, there is no users sitemap and oEmbed has no author. `xmlrpc.php` answers 403. Logged-in users (the editor, application passwords) see no difference.
+
+Post feeds and comments still show the author's **display name**: on every site, set it to something other than the login name (Users → Profile → "Display name publicly as").
+
+| Filter (child theme or plugin) | Effect |
+|---|---|
+| `add_filter( 'evive_hide_usernames', '__return_false' );` | Public author archives, users in REST, sitemap and oEmbed, as WordPress does by default |
+| `add_filter( 'evive_disable_xmlrpc', '__return_false' );` | XML-RPC on; needed for Jetpack and the WordPress app |
 
 ## Updates and releases
 Sites get new versions through WordPress's own update screen (Network Admin → Updates), from **GitHub Releases** of this repo. It uses the same library as our other distributed plugins (invaise-checkout, evive Connector): [Plugin Update Checker v5](https://github.com/YahnisElsts/plugin-update-checker) (MIT), bundled in `lib/plugin-update-checker/`, wired up in `inc/updates.php`. Like every update, the click on "Update" stays manual.
