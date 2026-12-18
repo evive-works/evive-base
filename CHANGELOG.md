@@ -2,7 +2,7 @@
 
 All notable changes. Semantic versioning: a slug change in the token contract is a major release.
 
-## Unreleased
+## 0.13.1 — 2026-12-18
 - Usernames are no longer exposed to visitors who aren't logged in (`inc/privacy-hardening.php`): author archives, their feeds and `?author=N` are a 404 (no redirect to `/author/<name>/`), author links go to the home page, the REST routes `/wp/v2/users` exist only for logged-in users, the users sitemap is gone, oEmbed responses have no author name or URL, and comments carry no `comment-author-<name>` class. Nothing changes for logged-in users. A site that wants public author archives: filter `evive_hide_usernames` (evive #744).
 - XML-RPC is off: `xmlrpc.php` answers 403, and it is no longer announced (`X-Pingback` header, RSD link). **A site that uses Jetpack or the WordPress app needs the filter `evive_disable_xmlrpc` set to false before this update** (evive #744).
 - Post feeds stay on; they show the author's display name, so give each author a display name that isn't the login name.
