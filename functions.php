@@ -19,7 +19,8 @@ add_action( 'after_setup_theme', function () {
 } );
 
 add_action( 'wp_enqueue_scripts', function () {
-	wp_enqueue_style( 'evive-base', get_template_directory_uri() . '/assets/css/base.css', [], EVIVE_BASE_VERSION );
+	// evive #743: the minified copy of base.css, made by bin/build-css.mjs.
+	wp_enqueue_style( 'evive-base', get_template_directory_uri() . '/assets/css/base.min.css', [], EVIVE_BASE_VERSION );
 } );
 
 add_action( 'init', function () {

@@ -26,6 +26,6 @@
 		"spacing": { "margin": [ "top", "bottom" ] }
 	},
 	"editorScript": "file:./index.js",
-	"style": "file:./style.css",
+	"style": "file:./style.min.css",
 	"render": "file:./render.php"
 }

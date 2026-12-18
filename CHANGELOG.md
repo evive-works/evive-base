@@ -2,6 +2,9 @@
 
 All notable changes. Semantic versioning: a slug change in the token contract is a major release.
 
+## Unreleased
+- Performance: the theme loads minified stylesheets (Lighthouse "Minify CSS"): `assets/css/base.min.css` and `style.min.css` / `editor.min.css` of the theme blocks. The readable `.css` files stay in the theme as the source (and for the editor styles); style handles are unchanged. `bin/build-css.mjs` makes the minified copies by removing comments and whitespace only, `--check` tells whether they are up to date, and `bin/build-release.sh` checks that too (evive #743).
+
 ## 0.12.1 — 2026-12-18
 - Performance: no forced reflow at page load from `assets/js/sticky-header.js` and `assets/js/carousel.js` (Lighthouse "Forced reflow"). The sticky-header offset, the Slides dots and the Carousel buttons now get their first measurement from the ResizeObserver, whose callbacks run right after layout, instead of measuring synchronously while the page is still being built; what they change on the page waits for the next frame, so one row's change does not force a layout in the next row's (or the header's) callback; the text direction (RTL) is read when it is needed instead of at start-up. The synchronous measurement only runs in browsers without ResizeObserver. Behaviour is unchanged (evive #742).
 

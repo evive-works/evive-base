@@ -26,6 +26,7 @@ Changing or removing a slug is a **breaking change**: major version bump and a n
 - Accessibility: WCAG 2.2 AA. One H1 per page, visible focus, keyboard-navigable menus, reduced-motion support.
 - Performance: no external requests, no web font CDNs, minimal CSS loaded per block.
 - Must work on single site and Multisite.
+- CSS: edit the readable `.css` files, then run `node bin/build-css.mjs` and commit the `.min.css` files with them; sites load only the minified copies. Check with `node bin/build-css.mjs --check` (also after a rebase).
 
 ## Versioning and release
 - Semantic versioning. `CHANGELOG.md` per release.
