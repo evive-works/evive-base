@@ -2,7 +2,7 @@
 
 All notable changes. Semantic versioning: a slug change in the token contract is a major release.
 
-## Unreleased
+## 0.13.0 — 2026-12-18
 - Performance: the theme loads minified stylesheets (Lighthouse "Minify CSS"): `assets/css/base.min.css` and `style.min.css` / `editor.min.css` of the theme blocks. The readable `.css` files stay in the theme as the source (and for the editor styles); style handles are unchanged. `bin/build-css.mjs` makes the minified copies by removing comments and whitespace only, `--check` tells whether they are up to date, and `bin/build-release.sh` checks that too (evive #743).
 
 ## 0.12.1 — 2026-12-18

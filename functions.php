@@ -8,7 +8,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'EVIVE_BASE_VERSION', '0.12.1' );
+define( 'EVIVE_BASE_VERSION', '0.13.0' );
 
 require_once __DIR__ . '/inc/updates.php';
 
