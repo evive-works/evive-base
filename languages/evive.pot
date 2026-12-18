@@ -2260,3 +2260,8 @@ msgstr ""
 msgctxt "Template part name"
 msgid "Post call to action"
 msgstr ""
+
+#: inc/cookie-settings-link.php:37
+msgctxt "footer link"
+msgid "Cookie settings"
+msgstr ""

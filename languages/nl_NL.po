@@ -2262,3 +2262,8 @@ msgstr "Meer artikelen"
 msgctxt "Template part name"
 msgid "Post call to action"
 msgstr "Call-to-action onder berichten"
+
+#: inc/cookie-settings-link.php:37
+msgctxt "footer link"
+msgid "Cookie settings"
+msgstr "Cookie-instellingen"

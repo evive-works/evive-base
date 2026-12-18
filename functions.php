@@ -12,6 +12,7 @@ define( 'EVIVE_BASE_VERSION', '0.13.2' );
 
 require_once __DIR__ . '/inc/updates.php';
 require_once __DIR__ . '/inc/privacy-hardening.php';
+require_once __DIR__ . '/inc/cookie-settings-link.php';
 
 add_action( 'after_setup_theme', function () {
 	load_theme_textdomain( 'evive', get_template_directory() . '/languages' );

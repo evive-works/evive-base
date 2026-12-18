@@ -30,6 +30,7 @@ wp-content/themes/<customer>/
 | `*.min.css` | Minified copies of `base.css` and the block stylesheets; these are what sites load. Edit the `.css` file, then run `node bin/build-css.mjs` and commit both (`--check` tells whether they are up to date) |
 | `docs/patterns.md`, `tools/pattern-shots/` | Pattern library with screenshots; `tools/pattern-shots/README.md` makes new screenshots with one command (not in the release zip) |
 | `inc/privacy-hardening.php` | Hides usernames from visitors and turns off XML-RPC, see below |
+| `inc/cookie-settings-link.php` | "Cookie settings" link in the footer while the evive Cookie Banner is on; off with the filter `evive_cookie_settings_link` |
 
 `front-page.html` renders a static front page's content without a title (the H1 comes from the page's hero). When the front page shows the latest posts, the theme falls back to `index.html`.
 
