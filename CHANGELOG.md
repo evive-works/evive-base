@@ -2,7 +2,7 @@
 
 All notable changes. Semantic versioning: a slug change in the token contract is a major release.
 
-## Unreleased
+## 0.13.3 — 2026-12-18
 - **"Cookie settings" link in the footer** (nl_NL "Cookie-instellingen") while the evive Cookie Banner is switched on (mode preview or live); it reopens the banner with the categories. It is added when the footer is rendered (`inc/cookie-settings-link.php`), so nothing is stored in the content and footers of child themes or edited in the Site Editor get it too: next to the Privacy link, without one at the end of the copyright line. No link without the plugin or with its mode off, and no second link in a footer that already has one to `#cookie-settings`. Off with the filter `evive_cookie_settings_link` (evive #778).
 
 ## 0.13.2 — 2026-12-18
