@@ -243,6 +243,7 @@ Three full-width slides, each a **Cover** block (image with a dark `contrast` ov
 - **Slides** (Group block style `is-style-slides`): every direct child of the group is one slide, full width, in a scroll-snap row. Under it: *previous* / *next* (wrapping around), one dot per slide (`aria-current` on the visible one, 24px targets). The row itself can be focused (Tab) and moved with Left/Right, Home and End; swipe and trackpad work as a normal scroll. The region has `aria-roledescription` "Slides", every slide is a group labelled "Slide 1 of 3". Script: `assets/js/carousel.js` (the same file as the Carousel style, only loaded on pages with slides or a carousel).
 - **Slides, autoplay** (`is-style-slides-autoplay`): the same, plus a step every 6 seconds. Autoplay waits while the pointer is over the slides or the keyboard focus is in them, stops for good after a click on *previous* / *next* / a dot, and has a pause/play button (WCAG 2.2.2). With `prefers-reduced-motion: reduce` it never starts and the pause button is not shown.
 - **Without JavaScript** the slides are a plain scrollable row (thin scrollbar, snapping), without buttons.
+- **Loading** (evive #753): the buttons are in the page from the first paint, so the next section doesn't move. The first slide's image is preloaded, like every hero image (the first large image on a page; off with the filter `evive_preload_hero_image`).
 - Off by default: autoplay. Any group can use the style, e.g. for a row of image slides.
 
 | Default | Dark primary | Mobile |

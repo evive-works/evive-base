@@ -117,8 +117,11 @@ add_filter( 'render_block_core/columns', function ( $html, $block ) {
 	$tags->set_attribute( 'aria-label', _x( 'Carousel', 'carousel region', 'evive' ) );
 	$tags->set_attribute( 'tabindex', '0' );
 	$arrow = '<svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24"><path d="%s" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-	$nav   = '<div class="evive-carousel-nav" hidden>'
-		. '<button type="button" class="evive-carousel-prev" aria-controls="' . esc_attr( $id ) . '" aria-label="' . esc_attr_x( 'Previous', 'carousel', 'evive' ) . '">' . sprintf( $arrow, 'M15 18l-6-6 6-6' ) . '</button>'
+	// evive #753: the buttons are in the page from the first paint, so nothing below moves when the script starts. One
+	// card never scrolls; two cards fit from 782px (base.css hides the buttons there until the script has measured).
+	$count = count( $block['innerBlocks'] );
+	$nav   = '<div class="evive-carousel-nav' . ( 2 === $count ? ' evive-carousel-nav-two' : '' ) . '"' . ( $count < 2 ? ' hidden' : '' ) . '>'
+		. '<button type="button" class="evive-carousel-prev" aria-disabled="true" aria-controls="' . esc_attr( $id ) . '" aria-label="' . esc_attr_x( 'Previous', 'carousel', 'evive' ) . '">' . sprintf( $arrow, 'M15 18l-6-6 6-6' ) . '</button>'
 		. '<button type="button" class="evive-carousel-next" aria-controls="' . esc_attr( $id ) . '" aria-label="' . esc_attr_x( 'Next', 'carousel', 'evive' ) . '">' . sprintf( $arrow, 'M9 6l6 6-6 6' ) . '</button>'
 		. '</div>';
 	wp_enqueue_script( 'evive-carousel' );
@@ -308,6 +311,9 @@ add_filter( 'render_block_core/group', function ( $html, $block ) {
 		$tags->set_attribute( 'id', $id );
 	}
 	$count = count( $block['innerBlocks'] );
+	// evive #753: the controls and the class that hides the scrollbar are in the page from the first paint, so nothing
+	// below the slides moves when the script starts. Without JavaScript base.css hides the controls again.
+	$tags->add_class( 'evive-slides-on' );
 	$tags->set_attribute( 'role', 'region' );
 	$tags->set_attribute( 'aria-roledescription', _x( 'Slides', 'slides region', 'evive' ) );
 	if ( ! $tags->get_attribute( 'aria-label' ) ) {
@@ -319,7 +325,7 @@ add_filter( 'render_block_core/group', function ( $html, $block ) {
 	$tags->set_attribute( 'data-evive-slide-role', _x( 'Slide', 'slides roledescription', 'evive' ) );
 	$autoplay = ! empty( $style[1] );
 	$arrow    = '<svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24"><path d="%s" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-	$nav      = '<div class="evive-slides-nav" hidden>'
+	$nav      = '<div class="evive-slides-nav"' . ( $count < 2 ? ' hidden' : '' ) . '>'
 		. '<button type="button" class="evive-slides-prev" aria-controls="' . esc_attr( $id ) . '" aria-label="' . esc_attr_x( 'Previous slide', 'slides', 'evive' ) . '">' . sprintf( $arrow, 'M15 18l-6-6 6-6' ) . '</button>'
 		. '<div class="evive-slides-dots">';
 	for ( $i = 1; $i <= $count; $i++ ) {
@@ -329,8 +335,8 @@ add_filter( 'render_block_core/group', function ( $html, $block ) {
 	$nav .= '</div>'
 		. '<button type="button" class="evive-slides-next" aria-controls="' . esc_attr( $id ) . '" aria-label="' . esc_attr_x( 'Next slide', 'slides', 'evive' ) . '">' . sprintf( $arrow, 'M9 6l6 6-6 6' ) . '</button>';
 	if ( $autoplay ) {
-		// The script shows this button only when autoplay really runs (not with reduced motion).
-		$nav .= '<button type="button" class="evive-slides-pause" aria-controls="' . esc_attr( $id ) . '" hidden'
+		// Only there when autoplay really runs: base.css and the script hide this button with reduced motion (evive #753).
+		$nav .= '<button type="button" class="evive-slides-pause" aria-controls="' . esc_attr( $id ) . '"'
 			. ' data-label-pause="' . esc_attr_x( 'Pause slides', 'slides', 'evive' ) . '" data-label-play="' . esc_attr_x( 'Play slides', 'slides', 'evive' ) . '"'
 			. ' aria-label="' . esc_attr_x( 'Pause slides', 'slides', 'evive' ) . '">'
 			. '<svg class="evive-icon-pause" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>'
@@ -339,8 +345,68 @@ add_filter( 'render_block_core/group', function ( $html, $block ) {
 	}
 	$nav .= '</div>';
 	wp_enqueue_script( 'evive-carousel' );
-	return $tags->get_updated_html() . $nav;
+	// evive #753: slides with the same image have identical img tags, and WordPress replaces identical tags all at once, so
+	// every slide would get the fetchpriority="high" meant for the first. "auto" (the default) sets the repeats apart.
+	$seen = [];
+	$html = preg_replace_callback( '/<img\s[^>]+>/', function ( $img ) use ( &$seen ) {
+		$repeat          = isset( $seen[ $img[0] ] );
+		$seen[ $img[0] ] = true;
+		return $repeat && ! str_contains( $img[0], ' fetchpriority=' ) ? '<img fetchpriority="auto"' . substr( $img[0], 4 ) : $img[0];
+	}, $tags->get_updated_html() );
+	return $html . $nav;
 }, 10, 2 );
+
+// evive #753: preload the hero image (LCP), so the browser starts on it straight away instead of finding it after all the
+// inline CSS in the head. The hero image is the one WordPress itself gives fetchpriority="high": the first large image.
+// WordPress can't judge an image without width and height (a Cover with an image from outside the media library), so
+// there the first image of the content counts, if it is a Cover's. Block themes render the template before wp_head, so the
+// image is known in time. Off with add_filter( 'evive_preload_hero_image', '__return_false' ).
+add_filter( 'wp_content_img_tag', function ( $img, $context ) {
+	global $evive_hero_image;
+	static $seen = false;
+	if ( $evive_hero_image ) {
+		return $img;
+	}
+	$tags = new WP_HTML_Tag_Processor( $img );
+	if ( ! $tags->next_tag( 'img' ) ) {
+		return $img;
+	}
+	$first = ! $seen && ! str_starts_with( (string) $context, 'template_part_' );
+	$seen  = $seen || $first;
+	if ( $first && $tags->has_class( 'wp-block-cover__image-background' ) && ! $tags->get_attribute( 'width' )
+		&& null === $tags->get_attribute( 'fetchpriority' ) && 'lazy' !== $tags->get_attribute( 'loading' ) && wp_high_priority_element_flag() ) {
+		$tags->set_attribute( 'fetchpriority', 'high' );
+		wp_high_priority_element_flag( false ); // one per page
+		$img = $tags->get_updated_html();
+	}
+	if ( 'high' === $tags->get_attribute( 'fetchpriority' ) ) {
+		$evive_hero_image = [
+			'src'    => (string) $tags->get_attribute( 'src' ),
+			'srcset' => (string) $tags->get_attribute( 'srcset' ),
+			'sizes'  => (string) $tags->get_attribute( 'sizes' ),
+		];
+	}
+	return $img;
+}, 10, 2 );
+
+add_filter( 'wp_preload_resources', function ( $resources ) {
+	global $evive_hero_image;
+	if ( empty( $evive_hero_image['src'] ) || str_starts_with( $evive_hero_image['src'], 'data:' ) || ! apply_filters( 'evive_preload_hero_image', true, $evive_hero_image ) ) {
+		return $resources;
+	}
+	$preload = [ 'as' => 'image', 'fetchpriority' => 'high' ];
+	if ( $evive_hero_image['srcset'] ) {
+		// No href next to a srcset: a browser that doesn't know imagesrcset would load the full size as well.
+		$preload['imagesrcset'] = $evive_hero_image['srcset'];
+		if ( $evive_hero_image['sizes'] ) {
+			$preload['imagesizes'] = $evive_hero_image['sizes'];
+		}
+	} else {
+		$preload['href'] = $evive_hero_image['src'];
+	}
+	$resources[] = $preload;
+	return $resources;
+} );
 
 // evive #546: "Muted loop" (Video block style), for a video in place of a hero image. The video is muted,
 // loops and has no sound or controls of its own; the poster shows first. The browser loads nothing of the

@@ -834,6 +834,18 @@
 	gap: var(--wp--preset--spacing--30);
 	justify-content: center;
 }
+/* evive #753: the buttons are in the page from the first paint. Two cards fit from 782px: no buttons there, until the
+   script has measured the row (is-measured) and decides. Without JavaScript there are none at all. */
+@media (min-width: 782px) {
+	.evive-carousel-nav-two.evive-carousel-nav:not(.is-measured) {
+		display: none;
+	}
+}
+@media (scripting: none) {
+	.evive-carousel-nav.evive-carousel-nav {
+		display: none;
+	}
+}
 .evive-carousel-nav button {
 	align-items: center;
 	background: var(--wp--preset--color--base);
@@ -892,7 +904,8 @@ html:has(body header.wp-block-template-part > .is-position-sticky) {
 
 /* evive #546: "Slides" and "Slides, autoplay" (Group block styles, pattern evive/hero-slider). One slide (a direct
    child of the group) per view, full width, in a scroll-snap row; swipe works without JavaScript, and without it
-   the row keeps a thin scrollbar. assets/js/carousel.js adds the controls below and hides the scrollbar. */
+   the row keeps a thin scrollbar. The controls below it (assets/js/carousel.js) are in the page from the first paint and
+   the scrollbar is hidden from then on, so nothing moves when the script starts (evive #753). */
 .wp-block-group:is(.is-style-slides, .is-style-slides-autoplay) {
 	display: flex;
 	flex-wrap: nowrap;
@@ -915,6 +928,14 @@ html:has(body header.wp-block-template-part > .is-position-sticky) {
 }
 .wp-block-group.evive-slides-on::-webkit-scrollbar {
 	display: none;
+}
+@media (scripting: none) {
+	.wp-block-group.evive-slides-on {
+		scrollbar-width: thin;
+	}
+	.wp-block-group.evive-slides-on::-webkit-scrollbar {
+		display: block;
+	}
 }
 /* In the editor the slides stand below each other, so each one can be edited. */
 .wp-block-group:is(.is-style-slides, .is-style-slides-autoplay).block-editor-block-list__block {
@@ -952,6 +973,16 @@ html:has(body header.wp-block-template-part > .is-position-sticky) {
 }
 .evive-slides-nav > .evive-slides-pause[hidden] {
 	display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+	.evive-slides-nav > .evive-slides-pause {
+		display: none;
+	}
+}
+@media (scripting: none) {
+	.evive-slides-nav.evive-slides-nav {
+		display: none;
+	}
 }
 .evive-slides-dots {
 	display: flex;

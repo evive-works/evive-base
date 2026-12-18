@@ -1,6 +1,6 @@
 /* evive #413: previous/next buttons for Columns with the "Carousel" block style. The row itself is a
-   CSS scroll-snap row that works without this script; the buttons (rendered hidden by the theme) are
-   only shown when there is something to scroll. */
+   CSS scroll-snap row that works without this script; the buttons are in the page from the first paint (evive
+   #753) and are hidden here when there is nothing to scroll. */
 ( () => {
 	const reduce = window.matchMedia( '(prefers-reduced-motion: reduce)' );
 	const init = ( track ) => {
@@ -24,6 +24,7 @@
 			const pos = Math.abs( track.scrollLeft );
 			return () => {
 				nav.hidden = max <= 1;
+				nav.classList.add( 'is-measured' );
 				// aria-disabled instead of disabled, so a button keeps keyboard focus at the end of the row.
 				prev.setAttribute( 'aria-disabled', pos <= 1 ? 'true' : 'false' );
 				next.setAttribute( 'aria-disabled', pos >= max - 1 ? 'true' : 'false' );
@@ -75,7 +76,6 @@
 			slide.setAttribute( 'aria-roledescription', track.dataset.eviveSlideRole || 'slide' );
 			slide.setAttribute( 'aria-label', label.replace( '%1$s', i + 1 ).replace( '%2$s', slides.length ) );
 		} );
-		track.classList.add( 'evive-slides-on' );
 		nav.hidden = slides.length < 2;
 		const current = () => Math.max( 0, Math.min( slides.length - 1, Math.round( Math.abs( track.scrollLeft ) / ( track.clientWidth || 1 ) ) ) );
 		const mark = ( at ) => {
