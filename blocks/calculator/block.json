@@ -1,0 +1,29 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "evive/calculator",
+	"title": "Calculator",
+	"category": "widgets",
+	"icon": "calculator",
+	"description": "Sliders on the left, the outcome on the right: optional bars with a limit line, a switch between two ways of looking at it, and sentences with the numbers. What it calculates is a setup in JSON (inputs, formulas, texts). Buttons or text below the outcome are inner blocks.",
+	"keywords": [ "calculator", "estimate", "roi", "savings", "sliders", "chart" ],
+	"textdomain": "evive",
+	"attributes": {
+		"config": { "type": "string", "default": "" }
+	},
+	"styles": [
+		{ "name": "default", "label": "Side by side", "isDefault": true },
+		{ "name": "stacked", "label": "Stacked" }
+	],
+	"supports": {
+		"align": [ "wide", "full" ],
+		"html": false,
+		"anchor": true,
+		"spacing": { "margin": [ "top", "bottom" ] }
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./editor.min.css",
+	"style": "file:./style.min.css",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}

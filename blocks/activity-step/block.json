@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "evive/activity-step",
+	"title": "Activity step",
+	"category": "design",
+	"icon": "marker",
+	"description": "One step of an Activity card: an icon or number, a title, one line and a time.",
+	"parent": [ "evive/activity" ],
+	"textdomain": "evive",
+	"attributes": {
+		"title": { "type": "string", "default": "" },
+		"text": { "type": "string", "default": "" },
+		"time": { "type": "string", "default": "" },
+		"icon": { "type": "string", "default": "check" }
+	},
+	"supports": {
+		"html": false,
+		"reusable": false
+	},
+	"render": "file:./render.php"
+}

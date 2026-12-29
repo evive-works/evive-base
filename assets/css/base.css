@@ -1150,3 +1150,150 @@ html:has(body header.wp-block-template-part > .is-position-sticky) {
 		display: none;
 	}
 }
+
+/* evive #869: block styles "Glow" and "Aurora" for Group: a dark section from the site's own tokens
+   (contrast → a touch of primary) with light behind the content. Glow: two soft glows in the corners
+   (accent top right, primary bottom left) that drift very slowly. Aurora: larger, brighter blobs that move
+   more, plus a third light in the middle. Text turns light; words marked with the Highlight format become
+   gradient text. A child theme tunes it with custom properties on the section or :root:
+   --evive-glow-a (first light, default accent), --evive-glow-b (second light, default primary),
+   --evive-glow-bg (the background) and --evive-glow-text (the gradient for highlighted words).
+   No movement with reduced motion. */
+.wp-block-group.is-style-glow,
+.wp-block-group.is-style-aurora {
+	--evive-glow-a-c: var(--evive-glow-a, var(--wp--preset--color--accent));
+	--evive-glow-b-c: var(--evive-glow-b, color-mix(in srgb, var(--wp--preset--color--primary) 80%, var(--wp--preset--color--base)));
+	background: var(--evive-glow-bg, linear-gradient(160deg, color-mix(in srgb, var(--wp--preset--color--contrast), black 22%) 0%, var(--wp--preset--color--contrast) 42%, color-mix(in srgb, var(--wp--preset--color--contrast) 55%, var(--wp--preset--color--primary)) 100%));
+	color: var(--wp--preset--color--base);
+	isolation: isolate;
+	overflow: hidden;
+	position: relative;
+}
+.wp-block-group.is-style-glow::before,
+.wp-block-group.is-style-glow::after,
+.wp-block-group.is-style-aurora::before,
+.wp-block-group.is-style-aurora::after {
+	animation: evive-glow-drift 26s ease-in-out infinite alternate;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	content: "";
+	pointer-events: none;
+	position: absolute;
+	z-index: -1;
+}
+.wp-block-group.is-style-glow::before {
+	background: radial-gradient(circle, color-mix(in srgb, var(--evive-glow-a-c) 60%, transparent), transparent 62%);
+	opacity: 0.55;
+	right: -18%;
+	top: -45%;
+	width: max(60%, 32rem);
+}
+.wp-block-group.is-style-glow::after {
+	animation-delay: -9s;
+	animation-duration: 31s;
+	background: radial-gradient(circle, var(--evive-glow-b-c), transparent 62%);
+	bottom: -55%;
+	left: -16%;
+	opacity: 0.5;
+	width: max(56%, 30rem);
+}
+.wp-block-group.is-style-aurora {
+	background:
+		radial-gradient(ellipse 45% 40% at 55% 100%, color-mix(in srgb, var(--evive-glow-a-c) 35%, transparent), transparent 70%),
+		var(--evive-glow-bg, linear-gradient(160deg, color-mix(in srgb, var(--wp--preset--color--contrast), black 22%) 0%, var(--wp--preset--color--contrast) 60%, color-mix(in srgb, var(--wp--preset--color--contrast) 75%, var(--wp--preset--color--primary)) 100%));
+}
+.wp-block-group.is-style-aurora::before {
+	animation-duration: 22s;
+	background: radial-gradient(circle, var(--evive-glow-b-c), transparent 62%);
+	left: -12%;
+	opacity: 0.65;
+	top: -55%;
+	width: max(62%, 34rem);
+}
+.wp-block-group.is-style-aurora::after {
+	animation-delay: -8s;
+	animation-duration: 27s;
+	background: radial-gradient(circle, var(--evive-glow-a-c), transparent 62%);
+	opacity: 0.6;
+	right: -26%;
+	top: -10%;
+	width: max(58%, 32rem);
+}
+@keyframes evive-glow-drift {
+	to {
+		transform: translate(-6%, 5%) scale(1.12);
+	}
+}
+.is-style-glow :is(h1, h2, h3, h4, h5, h6),
+.is-style-aurora :is(h1, h2, h3, h4, h5, h6) {
+	color: inherit;
+}
+.is-style-glow .has-muted-color,
+.is-style-aurora .has-muted-color {
+	color: color-mix(in srgb, var(--wp--preset--color--base) 78%, transparent) !important;
+}
+.is-style-glow a:where(:not(.wp-element-button)),
+.is-style-aurora a:where(:not(.wp-element-button)) {
+	color: inherit;
+}
+.is-style-glow .is-style-outline .wp-element-button,
+.is-style-aurora .is-style-outline .wp-element-button {
+	background: color-mix(in srgb, var(--wp--preset--color--base) 6%, transparent);
+	border-color: color-mix(in srgb, var(--wp--preset--color--base) 40%, transparent);
+	color: var(--wp--preset--color--base);
+}
+.is-style-glow mark,
+.is-style-aurora mark {
+	-webkit-background-clip: text;
+	background-clip: text;
+	background-color: transparent !important;
+	background-image: var(--evive-glow-text, linear-gradient(100deg, color-mix(in srgb, var(--wp--preset--color--accent) 55%, var(--wp--preset--color--base)) 0%, var(--wp--preset--color--accent) 70%));
+	color: transparent !important;
+	-webkit-text-fill-color: transparent;
+}
+
+/* evive #869: block style "Highlight band" for Group: a band in the accent colour with a soft gradient and a
+   shadow in the same colour, rounded. Text in accent-contrast. Tune with --evive-highlight-bg. */
+.wp-block-group.is-style-highlight {
+	background: var(--evive-highlight-bg, linear-gradient(100deg, color-mix(in srgb, var(--wp--preset--color--accent) 62%, var(--wp--preset--color--base)) 0%, var(--wp--preset--color--accent) 55%, color-mix(in srgb, var(--wp--preset--color--accent) 85%, var(--wp--preset--color--contrast)) 100%));
+	border-radius: calc(var(--wp--custom--radius--l) * 1.5);
+	box-shadow: 0 24px 60px color-mix(in srgb, var(--wp--preset--color--accent) 32%, transparent);
+	color: var(--wp--preset--color--accent-contrast);
+}
+.wp-block-group.is-style-highlight :is(h1, h2, h3, h4, h5, h6) {
+	color: inherit;
+}
+
+/* evive #869: block style "Pill" for Paragraph: a short label in a rounded frame (above a hero heading).
+   Bold text inside becomes a filled badge in the accent colour. Works on light and dark sections. */
+p.is-style-pill {
+	align-items: center;
+	background: color-mix(in srgb, currentColor 8%, transparent);
+	border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+	border-radius: 999px;
+	display: flex;
+	flex-wrap: wrap;
+	font-size: var(--wp--preset--font-size--s);
+	font-weight: 600;
+	gap: 4px 10px;
+	padding: 6px 16px 6px 6px;
+	width: fit-content;
+}
+p.is-style-pill strong {
+	background: var(--wp--preset--color--accent);
+	border-radius: 999px;
+	color: var(--wp--preset--color--accent-contrast);
+	padding: 3px 12px;
+}
+p.is-style-pill:not(:has(strong)) {
+	padding-left: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wp-block-group.is-style-glow::before,
+	.wp-block-group.is-style-glow::after,
+	.wp-block-group.is-style-aurora::before,
+	.wp-block-group.is-style-aurora::after {
+		animation: none;
+	}
+}

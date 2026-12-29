@@ -1,0 +1,3 @@
+.evive-calc-editor__summary{background:var(--wp--preset--color--surface);border:1px dashed var(--wp--preset--color--border);border-radius:var(--wp--custom--radius--m);font-size:13px;padding:12px 14px}
+.evive-calc-editor__summary ul{margin:6px 0 0 18px}
+.evive-calc-editor__error{font-weight:600}

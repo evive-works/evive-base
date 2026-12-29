@@ -52,6 +52,11 @@ add_action( 'init', function () {
 	register_block_style( 'core/image', [ 'name' => 'laptop', 'label' => _x( 'Laptop', 'block style', 'evive' ) ] );
 	// evive #414: a big number that counts up once when it scrolls into view (assets/js/count-up.js).
 	register_block_style( 'core/paragraph', [ 'name' => 'count-up', 'label' => _x( 'Count up', 'block style', 'evive' ) ] );
+	// evive #869: dark sections with light behind the content, a band in the accent colour, a pill label.
+	register_block_style( 'core/group', [ 'name' => 'glow', 'label' => _x( 'Glow', 'block style', 'evive' ) ] );
+	register_block_style( 'core/group', [ 'name' => 'aurora', 'label' => _x( 'Aurora', 'block style', 'evive' ) ] );
+	register_block_style( 'core/group', [ 'name' => 'highlight', 'label' => _x( 'Highlight band', 'block style', 'evive' ) ] );
+	register_block_style( 'core/paragraph', [ 'name' => 'pill', 'label' => _x( 'Pill', 'block style', 'evive' ) ] );
 } );
 
 // evive #411: theme blocks in blocks/ (Tabs). Their front-end script and CSS load only on pages that use them;
@@ -284,6 +289,47 @@ add_action( 'enqueue_block_editor_assets', function () {
 		'placeholder'    => $images . 'placeholder.svg',
 	];
 	wp_add_inline_script( generate_block_asset_handle( 'evive/media-overlap', 'editorScript' ), 'window.eviveMediaOverlap = ' . wp_json_encode( $strings ) . ';', 'before' );
+
+	// evive #869: Activity card.
+	$strings = [
+		'card'             => _x( 'Activity card', 'block title', 'evive' ),
+		'heading'          => __( 'Heading', 'evive' ),
+		'meta'             => __( 'Small text on the right', 'evive' ),
+		'numbered'         => __( 'Numbers instead of icons', 'evive' ),
+		'meter'            => _x( 'Meter', 'activity card panel', 'evive' ),
+		'meterLabel'       => __( 'Meter label', 'evive' ),
+		'meterStatus'      => __( 'Status next to the label', 'evive' ),
+		'meterValues'      => __( 'Meter value per step (0–100, comma separated)', 'evive' ),
+		'meterHelp'        => __( 'One number per step; the meter moves along as the steps light up. Empty: no bar.', 'evive' ),
+		'step'             => _x( 'Step', 'activity card', 'evive' ),
+		'icon'             => __( 'Icon', 'evive' ),
+		'number'           => __( 'Step number', 'evive' ),
+		'title'            => __( 'What happens', 'evive' ),
+		'text'             => __( 'One line of detail', 'evive' ),
+		'time'             => _x( 'Time', 'activity card', 'evive' ),
+		'icons'            => require __DIR__ . '/blocks/activity/icons.php',
+		'placeholderSteps' => [
+			[ 'icon' => 'user', 'title' => __( 'Someone signs up', 'evive' ), 'text' => __( 'One line about what happens', 'evive' ), 'time' => '09:12' ],
+			[ 'icon' => 'check', 'title' => __( 'Your product does its part', 'evive' ), 'text' => __( 'Automatically, without anyone stepping in', 'evive' ), 'time' => '09:13' ],
+			[ 'icon' => 'mail', 'title' => __( 'The customer hears back', 'evive' ), 'text' => __( 'Right away, in their inbox', 'evive' ), 'time' => '09:13' ],
+		],
+	];
+	wp_add_inline_script( generate_block_asset_handle( 'evive/activity', 'editorScript' ), 'window.eviveActivity = ' . wp_json_encode( $strings ) . ';', 'before' );
+
+	// evive #869: Calculator.
+	$strings = [
+		'title'   => _x( 'Calculator', 'block title', 'evive' ),
+		'setup'   => __( 'Setup (JSON)', 'evive' ),
+		'help'    => __( 'Inputs, formulas and texts. The format is described in docs/patterns.md (Calculator).', 'evive' ),
+		'invalid' => __( 'Not valid JSON: the calculator is not shown until this is fixed.', 'evive' ),
+		'inputs'  => __( 'Sliders', 'evive' ),
+		'modes'   => _x( 'View', 'calculator mode', 'evive' ),
+		'bars'    => _x( 'bars', 'calculator summary', 'evive' ),
+		'lines'   => _x( 'sentences', 'calculator summary', 'evive' ),
+		'preview' => __( 'The calculator works on the front end (preview the page).', 'evive' ),
+		'after'   => __( 'Below the outcome: buttons or text.', 'evive' ),
+	];
+	wp_add_inline_script( generate_block_asset_handle( 'evive/calculator', 'editorScript' ), 'window.eviveCalculator = ' . wp_json_encode( $strings ) . ';', 'before' );
 } );
 
 // evive #546: "Slides" (Group block style): one slide (a direct child of the group, e.g. a Cover) at a time,

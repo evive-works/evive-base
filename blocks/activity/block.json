@@ -1,0 +1,34 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "evive/activity",
+	"title": "Activity card",
+	"category": "design",
+	"icon": "list-view",
+	"description": "A card with steps that light up one after the other, like a live feed: what happens in your product, an order, a day. Optional meter at the bottom that follows the steps. Without JavaScript or with reduced motion all steps are shown.",
+	"keywords": [ "activity", "feed", "timeline", "live", "steps", "flow" ],
+	"textdomain": "evive",
+	"allowedBlocks": [ "evive/activity-step" ],
+	"attributes": {
+		"heading": { "type": "string", "default": "" },
+		"meta": { "type": "string", "default": "" },
+		"numbered": { "type": "boolean", "default": false },
+		"meterLabel": { "type": "string", "default": "" },
+		"meterStatus": { "type": "string", "default": "" },
+		"meterValues": { "type": "string", "default": "" }
+	},
+	"styles": [
+		{ "name": "default", "label": "Flat", "isDefault": true },
+		{ "name": "tilted", "label": "Tilted" }
+	],
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"spacing": { "margin": [ "top", "bottom" ] }
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./editor.min.css",
+	"style": "file:./style.min.css",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}
