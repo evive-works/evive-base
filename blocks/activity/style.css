@@ -1,6 +1,7 @@
 /* evive #869: Activity card (evive/activity, evive/activity-step). Tokens only. Loaded only where the block is used. */
 .wp-block-evive-activity {
 	background: var(--wp--preset--color--base);
+	box-sizing: border-box;
 	border-radius: calc(var(--wp--custom--radius--l) * 1.4);
 	box-shadow: 0 30px 80px color-mix(in srgb, var(--wp--preset--color--contrast) 30%, transparent), 0 0 0 1px color-mix(in srgb, var(--wp--preset--color--contrast) 6%, transparent);
 	color: var(--wp--preset--color--contrast);
