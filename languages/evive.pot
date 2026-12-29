@@ -2265,3 +2265,488 @@ msgstr ""
 msgctxt "footer link"
 msgid "Cookie settings"
 msgstr ""
+
+msgctxt "block style"
+msgid "Glow"
+msgstr ""
+
+
+msgctxt "block style"
+msgid "Aurora"
+msgstr ""
+
+
+msgctxt "block style"
+msgid "Highlight band"
+msgstr ""
+
+
+msgctxt "block style"
+msgid "Pill"
+msgstr ""
+
+
+msgctxt "block title"
+msgid "Activity card"
+msgstr ""
+
+
+msgctxt "block title"
+msgid "Activity step"
+msgstr ""
+
+
+msgctxt "block title"
+msgid "Calculator"
+msgstr ""
+
+
+msgctxt "block description"
+msgid "A card with steps that light up one after the other, like a live feed: what happens in your product, an order, a day. Optional meter at the bottom that follows the steps. Without JavaScript or with reduced motion all steps are shown."
+msgstr ""
+
+
+msgctxt "block description"
+msgid "One step of an Activity card: an icon or number, a title, one line and a time."
+msgstr ""
+
+
+msgctxt "block description"
+msgid "Sliders on the left, the outcome on the right: optional bars with a limit line, a switch between two ways of looking at it, and sentences with the numbers. What it calculates is a setup in JSON (inputs, formulas, texts). Buttons or text below the outcome are inner blocks."
+msgstr ""
+
+
+msgctxt "block keyword"
+msgid "activity"
+msgstr ""
+
+
+msgctxt "block keyword"
+msgid "feed"
+msgstr ""
+
+
+msgctxt "block keyword"
+msgid "timeline"
+msgstr ""
+
+
+msgctxt "block keyword"
+msgid "live"
+msgstr ""
+
+
+msgctxt "block keyword"
+msgid "steps"
+msgstr ""
+
+
+msgctxt "block keyword"
+msgid "flow"
+msgstr ""
+
+
+msgctxt "block keyword"
+msgid "calculator"
+msgstr ""
+
+
+msgctxt "block keyword"
+msgid "estimate"
+msgstr ""
+
+
+msgctxt "block keyword"
+msgid "roi"
+msgstr ""
+
+
+msgctxt "block keyword"
+msgid "savings"
+msgstr ""
+
+
+msgctxt "block keyword"
+msgid "sliders"
+msgstr ""
+
+
+msgctxt "block keyword"
+msgid "chart"
+msgstr ""
+
+
+msgctxt "block style label"
+msgid "Flat"
+msgstr ""
+
+
+msgctxt "block style label"
+msgid "Tilted"
+msgstr ""
+
+
+msgctxt "block style label"
+msgid "Side by side"
+msgstr ""
+
+
+msgctxt "block style label"
+msgid "Stacked"
+msgstr ""
+
+
+msgid "Heading"
+msgstr ""
+
+
+msgid "Small text on the right"
+msgstr ""
+
+
+msgid "Numbers instead of icons"
+msgstr ""
+
+
+msgctxt "activity card panel"
+msgid "Meter"
+msgstr ""
+
+
+msgid "Meter label"
+msgstr ""
+
+
+msgid "Status next to the label"
+msgstr ""
+
+
+msgid "Meter value per step (0–100, comma separated)"
+msgstr ""
+
+
+msgid "One number per step; the meter moves along as the steps light up. Empty: no bar."
+msgstr ""
+
+
+msgctxt "activity card"
+msgid "Step"
+msgstr ""
+
+
+msgid "Icon"
+msgstr ""
+
+
+msgid "Step number"
+msgstr ""
+
+
+msgid "What happens"
+msgstr ""
+
+
+msgid "One line of detail"
+msgstr ""
+
+
+msgctxt "activity card"
+msgid "Time"
+msgstr ""
+
+
+msgid "Someone signs up"
+msgstr ""
+
+
+msgid "One line about what happens"
+msgstr ""
+
+
+msgid "Your product does its part"
+msgstr ""
+
+
+msgid "Automatically, without anyone stepping in"
+msgstr ""
+
+
+msgid "The customer hears back"
+msgstr ""
+
+
+msgid "Right away, in their inbox"
+msgstr ""
+
+
+msgid "Setup (JSON)"
+msgstr ""
+
+
+msgid "Inputs, formulas and texts. The format is described in docs/patterns.md (Calculator)."
+msgstr ""
+
+
+msgid "Not valid JSON: the calculator is not shown until this is fixed."
+msgstr ""
+
+
+msgid "Sliders"
+msgstr ""
+
+
+msgctxt "calculator mode"
+msgid "View"
+msgstr ""
+
+
+msgctxt "calculator summary"
+msgid "bars"
+msgstr ""
+
+
+msgctxt "calculator summary"
+msgid "sentences"
+msgstr ""
+
+
+msgid "The calculator works on the front end (preview the page)."
+msgstr ""
+
+
+msgid "Below the outcome: buttons or text."
+msgstr ""
+
+
+msgid "Calculator: the setup is empty or not valid JSON."
+msgstr ""
+
+
+msgctxt "calculator mode switch"
+msgid "View"
+msgstr ""
+
+
+msgctxt "Pattern title"
+msgid "Hero: dark with glow and activity card"
+msgstr ""
+
+
+msgctxt "Pattern description"
+msgid "A dark hero in the site's own colours with soft light behind it (block style Glow; switch the section to Aurora for brighter, moving colour). Pill label, H1 with one highlighted word in a gradient (Highlight format), text, two buttons, and an Activity card on the right whose steps light up one by one. Fill the card with what really happens in the product. On phones the card goes below the text."
+msgstr ""
+
+
+msgctxt "Pattern title"
+msgid "Highlight band"
+msgstr ""
+
+
+msgctxt "Pattern description"
+msgid "A short, bright band in the accent colour (block style Highlight band) with one sentence and a button in the contrast colour. A pause between sections that points to the next step. Use one per page."
+msgstr ""
+
+
+msgctxt "Pattern title"
+msgid "CTA band: dark with aurora"
+msgstr ""
+
+
+msgctxt "Pattern description"
+msgid "A closing call to action on a dark section with moving colour (block style Aurora; Glow is calmer): a centred heading with one highlighted word in a gradient, one line and two buttons. Fits at the end of a page that starts with Hero: dark with glow."
+msgstr ""
+
+
+msgctxt "Pattern title"
+msgid "Calculator section"
+msgstr ""
+
+
+msgctxt "Pattern description"
+msgid "Heading, one line and a Calculator: sliders on the left, bars and sentences on the right, with a switch between \"today\" and \"with us\". The example estimates hours of manual work per weekday; replace the setup (JSON in the block settings) with a calculation that fits the product, keep the numbers honest and say it is an estimate."
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "New"
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "A short line about what is new"
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "A headline that ends in one"
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "bright word"
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "Supporting text that explains the offer in plain words: what it does and for whom."
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "example"
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "Progress"
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "on track"
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "Someone signs up"
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "One line about what happens"
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "Your product does its part"
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "Automatically, without anyone stepping in"
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "The customer hears back"
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "Right away, in their inbox"
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "The team sees it"
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "In the overview, with everything in one place"
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "Next step planned"
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "By itself, at the right moment"
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "later"
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "That was one example. Imagine all of them."
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "Ready when"
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "you are"
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "One line that takes away the last doubt."
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "People on the team"
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "Hours per person per week on manual work"
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "Share that can be automated"
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "An estimate. Replace this calculation with one that fits your product and say where the numbers come from."
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "Mon"
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "Tue"
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "Wed"
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "Thu"
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "Fri"
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "Your team spends about **{week} hours** a week on manual work."
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "That leaves about {week - saved} hours: **{saved} hours back** every week."
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "What does it mean for your team?"
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "Move the sliders and see it in your own numbers."
+msgstr ""
+
+
+msgctxt "placeholder"
+msgid "See it with your own numbers"
+msgstr ""

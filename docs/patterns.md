@@ -401,3 +401,77 @@ Two images with a divider for make-over cases: the left part shows the before im
 | Mobile | Mobile, without JavaScript |
 |---|---|
 | ![Before / after, mobile](patterns/before-after-default-390.webp) | ![Before / after, mobile without JavaScript](patterns/before-after-nojs-390.webp) |
+
+## Lively sections: Glow, Aurora, Activity card, Calculator, Highlight band (evive #869)
+Four neutral building blocks taken from the Why at Work and invaise.com redesigns (whyatwork-site #868). Every colour comes from the site's tokens, so the same blocks look like the brand they are used in: navy with a sun glow on Why at Work, near-black with indigo and teal on invaise.com. What makes a site recognisable (its own gradient, the story in the activity card, the sums in the calculator, the copy) stays in the child theme and the content.
+
+**Make-over guidance.** Don't use all of them on every page, and not every site should be dark: these suit software, services and products with a "something happens" story. One dark section at the top and one at the end is plenty; one highlight band per page. A calm, light, photo-led design is just as valid. Every number in an activity card or calculator must be true or clearly marked as an example or estimate.
+
+### Block styles Glow and Aurora (Group)
+`is-style-glow`, `is-style-aurora` · `assets/css/base.css`
+
+A dark section: `contrast` darkened a little, then `contrast`, then `contrast` with a touch of `primary`. Behind the content: **Glow** has two soft glows, `accent` top right and `primary` bottom left, drifting very slowly (26–31 s). **Aurora** has larger, brighter blobs that move more (22–27 s) and a third, still light in `accent` at the bottom. Text turns `base`, headings follow, `muted` text is `base` at 78 %, links inherit, outline buttons turn light. Words marked with the **Highlight** format (toolbar → Highlight; any colour, it is replaced) become gradient text from `accent` lightened to `accent`. Nothing moves with reduced motion.
+
+Child themes tune it with custom properties on the section or `:root`: `--evive-glow-a` (first light, default `accent`), `--evive-glow-b` (second light, default `primary`), `--evive-glow-bg` (the whole background) and `--evive-glow-text` (the gradient for highlighted words, e.g. Why at Work's sun to orange). Use the `accent` colour for the main button on a dark section.
+
+### Block style Highlight band (Group) and Pill (Paragraph)
+`is-style-highlight`: `accent` with a soft gradient (lighter on the left, a touch of `contrast` on the right), a shadow in the same colour, radius `l` × 1.5, text in `accent-contrast`. Tune with `--evive-highlight-bg`. Put a button in `contrast` with `base` text on it.
+`is-style-pill`: a short label in a rounded, translucent frame (works on light and dark); **bold** text inside becomes a badge in `accent` / `accent-contrast`. Typically above a hero heading.
+
+### Block: Activity card
+`evive/activity` with `evive/activity-step` · block category Design · `blocks/activity/` (evive #869)
+
+A card with steps that light up one after the other, like a live feed: what happens in the product, an order, a day at the office. Each **step** has an icon (built-in set in `blocks/activity/icons.php`: check, user, users, calendar, clock, cart, card, euro, key, mail, file, phone, tap, door, desk, car, food, chart, bell, star, chat, pin, repeat, shield; or *Step number*), a title, one line and a time, all edited in place; the icon is chosen in the sidebar. The **card** has a heading and a small text on the right (e.g. "Tuesday · example"), *Numbers instead of icons*, and an optional **meter**: a label, a status next to it and one value 0–100 per step (comma separated) that the bar follows. Styles **Flat** and **Tilted** (−1.5°, flat on phones).
+
+- `view.js` lights a step up every 1.7 s (the current one in `accent`), pauses 3.2 s at the end and starts again; it pauses while the card is off screen. **Reduced motion or no JavaScript:** all steps visible, the meter at its last value.
+- Screen readers get an ordinary ordered list; the animation only changes opacity.
+- On a Glow or Aurora section the card gets a deeper shadow and a light ring.
+
+### Block: Calculator
+`evive/calculator` · block category Widgets · `blocks/calculator/` (evive #869)
+
+Sliders on the left; on the right a switch between views (from two views), bars with an optional limit line, and sentences with the numbers; below them inner blocks (by default a button). The sliders, labels and start values are rendered in PHP, so the block has its full size before the script runs. Without JavaScript visitors see the sliders and the note. Styles **Side by side** and **Stacked**; stacked on phones anyway. Bars over the limit turn `accent` (tune with `--evive-calc-over`, e.g. a warm red).
+
+The setup is JSON in the block settings (sidebar → Setup); `blocks/calculator/config.php` cleans it before it reaches the page:
+
+```json
+{
+  "inputs": [
+    { "name": "people", "label": "Employees", "min": 5, "max": 1000, "step": 5, "value": 150 },
+    { "name": "desks", "label": "Desks", "min": 5, "max": 600, "step": 5, "value": 80 },
+    { "name": "days", "label": "Office days per week", "min": 1, "max": 5, "step": 0.5, "value": 2.5 }
+  ],
+  "note": "An estimate with a common pattern: Tuesday and Thursday busiest.",
+  "vars": { "total": "people * days" },
+  "modes": [
+    { "label": "As it usually goes",
+      "bars": [ { "label": "Mon", "name": "Monday", "value": "min(people, total * 0.20)" },
+                { "label": "Tue", "name": "Tuesday", "value": "min(people, total * 0.25)" } ],
+      "limit": { "value": "desks", "label": "{desks} desks" },
+      "lines": [ { "if": "maxvalue > limit", "text": "On {maxlabel}: **{maxvalue - limit} desks short**." },
+                 { "text": "On {minlabel} about {limit - minvalue} desks stay empty." } ] },
+    { "label": "Spread out", "bars": [ "…" ], "lines": [ "…" ] }
+  ]
+}
+```
+
+- **inputs** (up to 6): `name` (letters, digits, `_`), `label`, `min`, `max`, `step`, `value`, optional `prefix` / `suffix`. Decimals follow the step.
+- **vars**: helper values, evaluated in order, usable in every formula.
+- **modes** (1–3): `label` (the switch button), `bars` (up to 12: short `label` under the bar, optional long `name` for sentences, `value` formula), optional `limit` (`value`, `label` text), `lines` (up to 6: `text`, optional `if` formula; shown when it is not 0). All views share one scale, so switching shows the difference.
+- **Formulas:** numbers, input and var names, `+ - * / %`, parentheses, `< <= > >= == !=`, `&& || !`, `a ? b : c`, and `min`, `max`, `round(x, decimals)`, `floor`, `ceil`, `abs`. Division by zero gives 0. In sentences also `maxvalue`, `minvalue`, `sum`, `avg`, `limit`. The script has its own small parser: no `eval`, nothing runs in PHP.
+- **Texts:** `{formula}` or `{formula:1}` (one decimal) becomes a number in the page language; `{maxlabel}` / `{minlabel}` the name of the highest / lowest bar; `**bold**`. Use `<` only in `if`.
+- **Honesty:** say it is an estimate (the note) and where the pattern comes from.
+
+### Patterns
+- **Hero: dark with glow and activity card** (`evive/hero-glow`, category Hero): Glow section, pill, H1 with one highlighted word, text, an accent and an outline button, and a tilted Activity card with five neutral steps and a meter. Switch the section to Aurora for more colour.
+- **Calculator section** (`evive/calculator`, category Features): heading, one line, and a Calculator with a neutral example (hours of manual work per weekday, *Today* vs *With us*). Replace the setup.
+- **Highlight band** (`evive/highlight-band`, category CTA): one sentence and a button in a Highlight band.
+- **CTA band: dark with aurora** (`evive/cta-glow`, category CTA): Aurora section with a centred heading (one highlighted word), a line and two buttons.
+
+| Default | Dark primary (Why at Work tokens) | invaise.com tokens |
+|---|---|---|
+| ![Lively sections, default](patterns/lively-default-1280.webp) | ![Lively sections, dark primary](patterns/lively-dark-1280.webp) | ![Lively sections, invaise tokens](patterns/lively-invaise-1280.webp) |
+
+| Mobile |
+|---|
+| ![Lively sections, mobile](patterns/lively-default-390.webp) |

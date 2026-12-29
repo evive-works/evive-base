@@ -23,4 +23,5 @@
 .evive-activity__meter-value{font-size:var(--wp--preset--font-size--m);font-variant-numeric:tabular-nums;font-weight:700;grid-column:3}
 .evive-activity__bar{background:var(--wp--preset--color--border);border-radius:99px;grid-column:1 / -1;height:8px;overflow:hidden}
 .evive-activity__bar>span{background:linear-gradient(90deg,var(--wp--preset--color--primary),var(--wp--preset--color--accent));border-radius:inherit;display:block;height:100%;transition:width 0.8s cubic-bezier(0.2,0.8,0.2,1);width:var(--evive-activity-v,0%)}
+@media (max-width:781px){.wp-block-evive-activity.is-style-tilted{transform:none}}
 @media (prefers-reduced-motion:reduce){.evive-activity__step,.evive-activity__icon,.evive-activity__bar>span{transition:none}}

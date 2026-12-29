@@ -2267,3 +2267,488 @@ msgstr "Call-to-action onder berichten"
 msgctxt "footer link"
 msgid "Cookie settings"
 msgstr "Cookie-instellingen"
+
+msgctxt "block style"
+msgid "Glow"
+msgstr "Gloed"
+
+
+msgctxt "block style"
+msgid "Aurora"
+msgstr "Aurora"
+
+
+msgctxt "block style"
+msgid "Highlight band"
+msgstr "Accentband"
+
+
+msgctxt "block style"
+msgid "Pill"
+msgstr "Pil"
+
+
+msgctxt "block title"
+msgid "Activity card"
+msgstr "Activiteitenkaart"
+
+
+msgctxt "block title"
+msgid "Activity step"
+msgstr "Activiteitenstap"
+
+
+msgctxt "block title"
+msgid "Calculator"
+msgstr "Rekenhulp"
+
+
+msgctxt "block description"
+msgid "A card with steps that light up one after the other, like a live feed: what happens in your product, an order, a day. Optional meter at the bottom that follows the steps. Without JavaScript or with reduced motion all steps are shown."
+msgstr "Een kaart met stappen die na elkaar oplichten, als een live overzicht: wat er in je product gebeurt, een bestelling, een dag. Optioneel een meter onderaan die de stappen volgt. Zonder JavaScript of met minder beweging staan alle stappen er meteen."
+
+
+msgctxt "block description"
+msgid "One step of an Activity card: an icon or number, a title, one line and a time."
+msgstr "Eén stap van een activiteitenkaart: een icoon of nummer, een titel, één regel en een tijd."
+
+
+msgctxt "block description"
+msgid "Sliders on the left, the outcome on the right: optional bars with a limit line, a switch between two ways of looking at it, and sentences with the numbers. What it calculates is a setup in JSON (inputs, formulas, texts). Buttons or text below the outcome are inner blocks."
+msgstr "Schuifjes links, de uitkomst rechts: optioneel staafjes met een grenslijn, een schakelaar tussen twee manieren van kijken, en zinnen met de getallen. Wat er berekend wordt, is een instelling in JSON (invoer, formules, teksten). Knoppen of tekst onder de uitkomst zijn binnenblokken."
+
+
+msgctxt "block keyword"
+msgid "activity"
+msgstr "activiteit"
+
+
+msgctxt "block keyword"
+msgid "feed"
+msgstr "overzicht"
+
+
+msgctxt "block keyword"
+msgid "timeline"
+msgstr "tijdlijn"
+
+
+msgctxt "block keyword"
+msgid "live"
+msgstr "live"
+
+
+msgctxt "block keyword"
+msgid "steps"
+msgstr "stappen"
+
+
+msgctxt "block keyword"
+msgid "flow"
+msgstr "verloop"
+
+
+msgctxt "block keyword"
+msgid "calculator"
+msgstr "rekenhulp"
+
+
+msgctxt "block keyword"
+msgid "estimate"
+msgstr "schatting"
+
+
+msgctxt "block keyword"
+msgid "roi"
+msgstr "rendement"
+
+
+msgctxt "block keyword"
+msgid "savings"
+msgstr "besparing"
+
+
+msgctxt "block keyword"
+msgid "sliders"
+msgstr "schuifjes"
+
+
+msgctxt "block keyword"
+msgid "chart"
+msgstr "grafiek"
+
+
+msgctxt "block style label"
+msgid "Flat"
+msgstr "Plat"
+
+
+msgctxt "block style label"
+msgid "Tilted"
+msgstr "Schuin"
+
+
+msgctxt "block style label"
+msgid "Side by side"
+msgstr "Naast elkaar"
+
+
+msgctxt "block style label"
+msgid "Stacked"
+msgstr "Onder elkaar"
+
+
+msgid "Heading"
+msgstr "Kop"
+
+
+msgid "Small text on the right"
+msgstr "Kleine tekst rechts"
+
+
+msgid "Numbers instead of icons"
+msgstr "Nummers in plaats van iconen"
+
+
+msgctxt "activity card panel"
+msgid "Meter"
+msgstr "Meter"
+
+
+msgid "Meter label"
+msgstr "Label van de meter"
+
+
+msgid "Status next to the label"
+msgstr "Status naast het label"
+
+
+msgid "Meter value per step (0–100, comma separated)"
+msgstr "Meterstand per stap (0–100, met komma’s gescheiden)"
+
+
+msgid "One number per step; the meter moves along as the steps light up. Empty: no bar."
+msgstr "Eén getal per stap; de meter loopt mee als de stappen oplichten. Leeg: geen balk."
+
+
+msgctxt "activity card"
+msgid "Step"
+msgstr "Stap"
+
+
+msgid "Icon"
+msgstr "Icoon"
+
+
+msgid "Step number"
+msgstr "Stapnummer"
+
+
+msgid "What happens"
+msgstr "Wat er gebeurt"
+
+
+msgid "One line of detail"
+msgstr "Eén regel uitleg"
+
+
+msgctxt "activity card"
+msgid "Time"
+msgstr "Tijd"
+
+
+msgid "Someone signs up"
+msgstr "Iemand meldt zich aan"
+
+
+msgid "One line about what happens"
+msgstr "Eén regel over wat er gebeurt"
+
+
+msgid "Your product does its part"
+msgstr "Je product doet zijn werk"
+
+
+msgid "Automatically, without anyone stepping in"
+msgstr "Vanzelf, zonder dat iemand iets hoeft te doen"
+
+
+msgid "The customer hears back"
+msgstr "De klant hoort meteen iets"
+
+
+msgid "Right away, in their inbox"
+msgstr "Direct, in de mailbox"
+
+
+msgid "Setup (JSON)"
+msgstr "Instelling (JSON)"
+
+
+msgid "Inputs, formulas and texts. The format is described in docs/patterns.md (Calculator)."
+msgstr "Invoer, formules en teksten. Het formaat staat in docs/patterns.md (Calculator)."
+
+
+msgid "Not valid JSON: the calculator is not shown until this is fixed."
+msgstr "Geen geldige JSON: de rekenhulp wordt pas getoond als dit klopt."
+
+
+msgid "Sliders"
+msgstr "Schuifjes"
+
+
+msgctxt "calculator mode"
+msgid "View"
+msgstr "Weergave"
+
+
+msgctxt "calculator summary"
+msgid "bars"
+msgstr "staafjes"
+
+
+msgctxt "calculator summary"
+msgid "sentences"
+msgstr "zinnen"
+
+
+msgid "The calculator works on the front end (preview the page)."
+msgstr "De rekenhulp werkt op de site zelf (bekijk de pagina als voorbeeld)."
+
+
+msgid "Below the outcome: buttons or text."
+msgstr "Onder de uitkomst: knoppen of tekst."
+
+
+msgid "Calculator: the setup is empty or not valid JSON."
+msgstr "Rekenhulp: de instelling is leeg of geen geldige JSON."
+
+
+msgctxt "calculator mode switch"
+msgid "View"
+msgstr "Weergave"
+
+
+msgctxt "Pattern title"
+msgid "Hero: dark with glow and activity card"
+msgstr "Hero: donker met gloed en activiteitenkaart"
+
+
+msgctxt "Pattern description"
+msgid "A dark hero in the site's own colours with soft light behind it (block style Glow; switch the section to Aurora for brighter, moving colour). Pill label, H1 with one highlighted word in a gradient (Highlight format), text, two buttons, and an Activity card on the right whose steps light up one by one. Fill the card with what really happens in the product. On phones the card goes below the text."
+msgstr "Een donkere hero in de eigen kleuren van de site met zacht licht erachter (blokstijl Gloed; zet de sectie op Aurora voor fellere, bewegende kleur). Pil-label, H1 met één gemarkeerd woord in een verloop (opmaak Markeren), tekst, twee knoppen en rechts een activiteitenkaart waarvan de stappen één voor één oplichten. Vul de kaart met wat er echt in het product gebeurt. Op telefoons staat de kaart onder de tekst."
+
+
+msgctxt "Pattern title"
+msgid "Highlight band"
+msgstr "Accentband"
+
+
+msgctxt "Pattern description"
+msgid "A short, bright band in the accent colour (block style Highlight band) with one sentence and a button in the contrast colour. A pause between sections that points to the next step. Use one per page."
+msgstr "Een korte, heldere band in de accentkleur (blokstijl Accentband) met één zin en een knop in de contrastkleur. Een adempauze tussen secties die naar de volgende stap wijst. Gebruik er één per pagina."
+
+
+msgctxt "Pattern title"
+msgid "CTA band: dark with aurora"
+msgstr "CTA-band: donker met aurora"
+
+
+msgctxt "Pattern description"
+msgid "A closing call to action on a dark section with moving colour (block style Aurora; Glow is calmer): a centred heading with one highlighted word in a gradient, one line and two buttons. Fits at the end of a page that starts with Hero: dark with glow."
+msgstr "Een afsluitende oproep op een donkere sectie met bewegende kleur (blokstijl Aurora; Gloed is rustiger): een gecentreerde kop met één gemarkeerd woord in een verloop, één regel en twee knoppen. Past aan het eind van een pagina die begint met Hero: donker met gloed."
+
+
+msgctxt "Pattern title"
+msgid "Calculator section"
+msgstr "Rekenhulp-sectie"
+
+
+msgctxt "Pattern description"
+msgid "Heading, one line and a Calculator: sliders on the left, bars and sentences on the right, with a switch between \"today\" and \"with us\". The example estimates hours of manual work per weekday; replace the setup (JSON in the block settings) with a calculation that fits the product, keep the numbers honest and say it is an estimate."
+msgstr "Kop, één regel en een rekenhulp: schuifjes links, staafjes en zinnen rechts, met een schakelaar tussen \"nu\" en \"met ons\". Het voorbeeld schat de uren handwerk per werkdag; vervang de instelling (JSON in de blokinstellingen) door een berekening die bij het product past, houd de getallen eerlijk en zeg dat het een schatting is."
+
+
+msgctxt "placeholder"
+msgid "New"
+msgstr "Nieuw"
+
+
+msgctxt "placeholder"
+msgid "A short line about what is new"
+msgstr "Een korte regel over wat er nieuw is"
+
+
+msgctxt "placeholder"
+msgid "A headline that ends in one"
+msgstr "Een kop die eindigt op één"
+
+
+msgctxt "placeholder"
+msgid "bright word"
+msgstr "fel woord"
+
+
+msgctxt "placeholder"
+msgid "Supporting text that explains the offer in plain words: what it does and for whom."
+msgstr "Ondersteunende tekst die het aanbod in gewone woorden uitlegt: wat het doet en voor wie."
+
+
+msgctxt "placeholder"
+msgid "example"
+msgstr "voorbeeld"
+
+
+msgctxt "placeholder"
+msgid "Progress"
+msgstr "Voortgang"
+
+
+msgctxt "placeholder"
+msgid "on track"
+msgstr "op schema"
+
+
+msgctxt "placeholder"
+msgid "Someone signs up"
+msgstr "Iemand meldt zich aan"
+
+
+msgctxt "placeholder"
+msgid "One line about what happens"
+msgstr "Eén regel over wat er gebeurt"
+
+
+msgctxt "placeholder"
+msgid "Your product does its part"
+msgstr "Je product doet zijn werk"
+
+
+msgctxt "placeholder"
+msgid "Automatically, without anyone stepping in"
+msgstr "Vanzelf, zonder dat iemand iets hoeft te doen"
+
+
+msgctxt "placeholder"
+msgid "The customer hears back"
+msgstr "De klant hoort meteen iets"
+
+
+msgctxt "placeholder"
+msgid "Right away, in their inbox"
+msgstr "Direct, in de mailbox"
+
+
+msgctxt "placeholder"
+msgid "The team sees it"
+msgstr "Het team ziet het"
+
+
+msgctxt "placeholder"
+msgid "In the overview, with everything in one place"
+msgstr "In het overzicht, met alles op één plek"
+
+
+msgctxt "placeholder"
+msgid "Next step planned"
+msgstr "Volgende stap gepland"
+
+
+msgctxt "placeholder"
+msgid "By itself, at the right moment"
+msgstr "Vanzelf, op het juiste moment"
+
+
+msgctxt "placeholder"
+msgid "later"
+msgstr "later"
+
+
+msgctxt "placeholder"
+msgid "That was one example. Imagine all of them."
+msgstr "Dat was één voorbeeld. Stel je ze allemaal voor."
+
+
+msgctxt "placeholder"
+msgid "Ready when"
+msgstr "Klaar als"
+
+
+msgctxt "placeholder"
+msgid "you are"
+msgstr "jij het bent"
+
+
+msgctxt "placeholder"
+msgid "One line that takes away the last doubt."
+msgstr "Eén regel die de laatste twijfel wegneemt."
+
+
+msgctxt "placeholder"
+msgid "People on the team"
+msgstr "Mensen in het team"
+
+
+msgctxt "placeholder"
+msgid "Hours per person per week on manual work"
+msgstr "Uren per persoon per week aan handwerk"
+
+
+msgctxt "placeholder"
+msgid "Share that can be automated"
+msgstr "Deel dat geautomatiseerd kan worden"
+
+
+msgctxt "placeholder"
+msgid "An estimate. Replace this calculation with one that fits your product and say where the numbers come from."
+msgstr "Een schatting. Vervang deze berekening door een die bij je product past en zeg waar de getallen vandaan komen."
+
+
+msgctxt "placeholder"
+msgid "Mon"
+msgstr "ma"
+
+
+msgctxt "placeholder"
+msgid "Tue"
+msgstr "di"
+
+
+msgctxt "placeholder"
+msgid "Wed"
+msgstr "wo"
+
+
+msgctxt "placeholder"
+msgid "Thu"
+msgstr "do"
+
+
+msgctxt "placeholder"
+msgid "Fri"
+msgstr "vr"
+
+
+msgctxt "placeholder"
+msgid "Your team spends about **{week} hours** a week on manual work."
+msgstr "Je team besteedt ongeveer **{week} uur** per week aan handwerk."
+
+
+msgctxt "placeholder"
+msgid "That leaves about {week - saved} hours: **{saved} hours back** every week."
+msgstr "Dan blijft er ongeveer {week - saved} uur over: **{saved} uur terug**, elke week."
+
+
+msgctxt "placeholder"
+msgid "What does it mean for your team?"
+msgstr "Wat betekent het voor jouw team?"
+
+
+msgctxt "placeholder"
+msgid "Move the sliders and see it in your own numbers."
+msgstr "Verschuif de schuifjes en zie het in je eigen getallen."
+
+
+msgctxt "placeholder"
+msgid "See it with your own numbers"
+msgstr "Bekijk het met je eigen getallen"
