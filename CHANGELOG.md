@@ -2,7 +2,7 @@
 
 All notable changes. Semantic versioning: a slug change in the token contract is a major release.
 
-## Unreleased
+## 0.14.0 — 2026-12-29
 - New block styles for Group: **Glow** and **Aurora**, a dark section made from the site's own tokens (contrast with a touch of primary) with light behind the content. Glow has two soft glows in the corners (accent top right, primary bottom left) that drift very slowly; Aurora has larger, brighter blobs that move more and a third light at the bottom. Text turns light, muted text stays readable, outline buttons turn light, and words marked with the Highlight format become gradient text. Child themes tune it with the custom properties `--evive-glow-a`, `--evive-glow-b`, `--evive-glow-bg` and `--evive-glow-text`. No movement with reduced motion (evive #869, from whyatwork-site #868 and the invaise.com redesign).
 - New block style **Highlight band** for Group: the accent colour with a soft gradient, a shadow in the same colour and rounded corners; tune with `--evive-highlight-bg`. New block style **Pill** for Paragraph: a short label in a rounded frame; bold text in it becomes a badge in the accent colour (evive #869).
 - New block **Activity card** (`evive/activity` with `evive/activity-step`): a card whose steps light up one after the other like a live feed, each with an icon from a built-in set (or its number), a title, one line and a time; an optional meter at the bottom moves along (one value per step). Styles Flat and Tilted. Pauses off screen; without JavaScript or with reduced motion all steps are shown. CSS and script load only where it is used (evive #869).
