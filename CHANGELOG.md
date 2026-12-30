@@ -2,7 +2,7 @@
 
 All notable changes. Semantic versioning: a slug change in the token contract is a major release.
 
-## Unreleased
+## 0.14.1 — 2026-12-30
 
 - Fix: the calculator sliders (evive/calculator) no longer run past their panel. Range inputs are left out of the global field style, so they get no padding or border (evive #871).
 
