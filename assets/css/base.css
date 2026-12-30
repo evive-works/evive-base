@@ -23,7 +23,7 @@
 }
 
 /* Inputs follow the tokens. */
-:where(input:not([type="checkbox"], [type="radio"], [type="submit"]), select, textarea) {
+:where(input:not([type="checkbox"], [type="radio"], [type="submit"], [type="range"]), select, textarea) {
 	border: 1px solid var(--wp--preset--color--muted);
 	border-radius: var(--wp--custom--radius--s);
 	background: var(--wp--preset--color--base);

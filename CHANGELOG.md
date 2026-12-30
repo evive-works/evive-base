@@ -2,6 +2,10 @@
 
 All notable changes. Semantic versioning: a slug change in the token contract is a major release.
 
+## Unreleased
+
+- Fix: the calculator sliders (evive/calculator) no longer run past their panel. Range inputs are left out of the global field style, so they get no padding or border (evive #871).
+
 ## 0.14.0 — 2026-12-29
 - New block styles for Group: **Glow** and **Aurora**, a dark section made from the site's own tokens (contrast with a touch of primary) with light behind the content. Glow has two soft glows in the corners (accent top right, primary bottom left) that drift very slowly; Aurora has larger, brighter blobs that move more and a third light at the bottom. Text turns light, muted text stays readable, outline buttons turn light, and words marked with the Highlight format become gradient text. Child themes tune it with the custom properties `--evive-glow-a`, `--evive-glow-b`, `--evive-glow-bg` and `--evive-glow-text`. No movement with reduced motion (evive #869, from whyatwork-site #868 and the invaise.com redesign).
 - New block style **Highlight band** for Group: the accent colour with a soft gradient, a shadow in the same colour and rounded corners; tune with `--evive-highlight-bg`. New block style **Pill** for Paragraph: a short label in a rounded frame; bold text in it becomes a badge in the accent colour (evive #869).
